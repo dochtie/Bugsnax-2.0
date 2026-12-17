@@ -583,7 +583,7 @@ export function createBugsnakMesh(speciesId: BugsnakId | BossId, miniScale = 1):
 }
 
 // ============================================================
-// 4 ICONIC CARTOON BOSS MODELS (Matching Colby's Key Art!)
+// 4 ICONIC CARTOON BOSS MODELS (Matching Lyle's Key Art!)
 // ============================================================
 
 export function createMamaMelonMesh(scale = 1): THREE.Group {

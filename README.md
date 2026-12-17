@@ -1,6 +1,6 @@
 # Bugsnax 2.0: Under the Sea in the Sky
 
-A 3D cartoon creature-catching adventure game designed by **Colby (Primary 7W)** and built for the web with Three.js, TypeScript, Vite, and procedural Web Audio.
+A 3D cartoon creature-catching adventure game designed by **Lyle (Primary 7W)** and built for the web with Three.js, TypeScript, Vite, and procedural Web Audio.
 
 ## Features
 - **50 Floating Sky-Ocean Levels** across 4 themed zones: *Coral Meadow Shoals*, *Kelp Canopy Cascades*, *Frosted Reef Spires*, and *Tempest Pizza Atoll*.

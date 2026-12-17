@@ -1,7 +1,7 @@
 import { BossId, SaveState } from './types';
 import { SKINS } from './data';
 
-const STORAGE_KEY = 'bugsnax2_colby_save_v1';
+const STORAGE_KEY = 'bugsnax2_lyle_save_v1';
 
 export function createDefaultSave(): SaveState {
   return {
