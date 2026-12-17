@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Bugsnax 2.0: Under the Sea in the Sky · 3D Adventure by Colby · P7W Arcade</title>
+    <link rel="canonical" href="https://mrwilliams.co.uk/games/bugsnax-2/" />
+    <meta name="description" content="Bugsnax 2.0: Under the Sea in the Sky — a free 3D creature-catching adventure game designed by Colby. Deploy your Snack Trap, battle 4 giant food bosses, raise Bugsnax pet helpers, explore 50 floating sky-ocean levels, and rescue the long-lost journalist." />
+    <meta property="og:title" content="Bugsnax 2.0: Under the Sea in the Sky by Colby" />
+    <meta property="og:description" content="Explore 50 floating sky-ocean islands, catch Bugsnax with your Snack Trap, raise Pet Helpers, and defeat Mama Melon, Mega Maki, Daddy Cakelegs, and Mothza Supreme!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="P7W Class Arcade" />
+    <meta property="og:url" content="https://mrwilliams.co.uk/games/bugsnax-2/" />
+    <meta property="og:image" content="https://mrwilliams.co.uk/games/bugsnax-2/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bugsnax 2.0: an orange Grumpus journalist holding a Snack Trap on floating green sky-islands with Mothza Supreme, Mega Maki, Daddy Cakelegs, and Mama Melon." />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mrwilliams.co.uk/games/bugsnax-2/og.jpg" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Bugsnax 2.0",
+      "url": "https://mrwilliams.co.uk/games/bugsnax-2/",
+      "image": "https://mrwilliams.co.uk/games/bugsnax-2/og.jpg",
+      "description": "A free 3D creature-catching adventure game designed by Colby. Deploy your Snack Trap, battle 4 giant food bosses, raise Bugsnax pet helpers, explore 50 floating sky-ocean levels, and rescue the long-lost journalist.",
+      "author": { "@type": "Person", "name": "Colby" },
+      "gamePlatform": "Web browser",
+      "applicationCategory": "Game",
+      "genre": ["Adventure", "Action", "RPG", "Simulation"],
+      "isAccessibleForFree": true,
+      "inLanguage": "en-GB",
+      "isPartOf": { "@type": "WebSite", "name": "P7W Class Arcade", "url": "https://mrwilliams.co.uk/" }
+    }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%23f58220' stroke='%231b3147' stroke-width='5'/%3E%3Ccircle cx='22' cy='28' r='6' fill='%23fff'/%3E%3Ccircle cx='42' cy='28' r='6' fill='%23fff'/%3E%3Ccircle cx='23' cy='28' r='3' fill='%2316161d'/%3E%3Ccircle cx='43' cy='28' r='3' fill='%2316161d'/%3E%3Cpath d='M20 42 Q32 52 44 42' fill='none' stroke='%231b3147' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="game-canvas-host" aria-label="Bugsnax 2.0 3D Game World"></div>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top-left">
+        <div class="pill level-pill">
+          <span id="hud-level" class="level-badge">LEVEL 1 / 50</span>
+          <span id="hud-zone" class="zone-label">Coral Meadow Shoals</span>
+        </div>
+        <div id="hud-objective" class="pill objective-pill">Catch Bugsnax (0/3)</div>
+        <div class="hud-mini-tags">
+          <span id="hud-checkpoint" class="mini-tag hidden">CHECKPOINT SAVED</span>
+          <span id="hud-secret" class="mini-tag secret-tag hidden">SECRET DISCOVERED</span>
+        </div>
+      </div>
+
+      <!-- BOSS HEALTH / STUN BAR (Top Center) -->
+      <div id="hud-boss" class="hud-boss hidden">
+        <div class="boss-header">
+          <span id="boss-name" class="boss-title">Mama Melon</span>
+          <span id="boss-rarity" class="rarity-badge common">COMMON BOSS</span>
+        </div>
+        <div id="boss-pips" class="boss-pips"></div>
+        <div id="boss-daze-wrap" class="boss-daze-wrap hidden">
+          <div id="boss-daze-fill" class="boss-daze-fill"></div>
+        </div>
+        <div id="boss-prompt" class="boss-prompt">DODGE MELON ROLL!</div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="pill score-pill">
+          <div class="score-main">
+            <span class="score-star" aria-hidden="true">★</span>
+            <span id="hud-score">0</span>
+          </div>
+          <span id="hud-highscore" class="score-sub">BEST 0</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-cam-toggle" class="icon-btn" title="Switch First / Third Person (V)">3RD [V]</button>
+          <button id="btn-mute" class="icon-btn" title="Toggle Music & SFX (M)">SOUND</button>
+          <button id="btn-open-menu" class="icon-btn primary-icon" title="Open Menu (Tab / Esc)">MENU [TAB]</button>
+        </div>
+      </div>
+
+      <div id="fp-crosshair" class="crosshair hidden" aria-hidden="true"></div>
+      <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+      <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+
+      <!-- BOTTOM LEFT: SNACK TRAP & PET HELPER -->
+      <div class="hud-bottom-left">
+        <button id="hud-trap-card" class="action-card trap-card" type="button">
+          <span class="card-key">E / CLICK</span>
+          <strong id="hud-trap-title">SNACK TRAP</strong>
+          <span id="hud-trap-status" class="card-sub">READY TO DEPLOY</span>
+        </button>
+        <button id="hud-bait-card" class="action-card bait-card" type="button">
+          <span class="card-key">F / R-CLICK</span>
+          <strong>BAIT + PET</strong>
+          <span id="hud-bait-status" class="card-sub">READY</span>
+        </button>
+        <div class="action-card pet-card">
+          <span id="hud-pet-dot" class="pet-dot"></span>
+          <div>
+            <strong id="hud-pet-name">No Pet Equipped</strong>
+            <span id="hud-pet-sub" class="card-sub">Catch a Bugsnak!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM RIGHT: HEALTH (200) & SHIELD (150) -->
+      <div class="hud-bottom-right">
+        <div class="stat-bar-group">
+          <div class="stat-row">
+            <span class="stat-label shield-label">SHIELD</span>
+            <span id="hud-shield-text" class="stat-num">150 / 150</span>
+          </div>
+          <div class="bar-track">
+            <div id="hud-shield-fill" class="bar-fill shield-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="stat-bar-group">
+          <div class="stat-row">
+            <span class="stat-label health-label">HEALTH</span>
+            <span id="hud-health-text" class="stat-num">200 / 200</span>
+          </div>
+          <div class="bar-track">
+            <div id="hud-health-fill" class="bar-fill health-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="overlay-screen">
+      <div class="start-card">
+        <div class="start-art-wrap">
+          <img src="./cover.jpg" alt="Bugsnax 2.0: Under the Sea in the Sky cover art" class="start-art" />
+          <a href="/" class="arcade-back-link">← P7W Arcade</a>
+        </div>
+        <div class="start-body">
+          <div class="start-heading-row">
+            <h1>BUGSNAX 2.0</h1>
+            <span class="creator-pill">Game Design by Colby · Primary 7W</span>
+          </div>
+          <p class="start-tagline">Under the Sea in the Sky — Catch wild Bugsnax, battle 4 epic food bosses across 50 floating islands, raise Pet Helpers, and rescue the long-lost journalist!</p>
+          <div class="start-buttons">
+            <button id="btn-play-start" class="btn-cartoon btn-green">PLAY LEVEL 1</button>
+            <button id="btn-start-controls" class="btn-cartoon btn-sky">CONTROLS</button>
+            <button id="btn-start-bossrush" class="btn-cartoon btn-pink">BOSS RUSH</button>
+          </div>
+          <div id="start-controls-drawer" class="controls-drawer hidden">
+            <div class="ctrl-grid">
+              <div><kbd>W A S D</kbd> / <kbd>↑ ↓</kbd> Move</div>
+              <div><kbd>Mouse</kbd> / <kbd>← →</kbd> / <kbd>Q C</kbd> Look</div>
+              <div><kbd>Space</kbd> Jump</div>
+              <div><kbd>E</kbd> / <kbd>Left Click</kbd> Deploy & Snap Trap</div>
+              <div><kbd>F</kbd> / <kbd>Right Click</kbd> Bait & Pet Ability</div>
+              <div><kbd>V</kbd> First / Third-Person Camera</div>
+              <div><kbd>Tab</kbd> / <kbd>Esc</kbd> Skins, Pets, Bosses & Levels</div>
+              <div><kbd>M</kbd> Mute / Unmute Audio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL CLEAR MODAL -->
+    <section id="level-clear-modal" class="overlay-screen hidden">
+      <div class="modal-card compact-card">
+        <div class="modal-badge">ISLAND CLEARED!</div>
+        <h2 id="clear-title">Level 1 Complete!</h2>
+        <p id="clear-summary" class="modal-copy">Great reporting, Grumpus! Checkpoint saved automatically.</p>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn-cartoon btn-green">NEXT LEVEL →</button>
+          <button id="btn-clear-menu" class="btn-cartoon btn-sky">PETS & SKINS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE / ADVENTURE JOURNAL MENU -->
+    <section id="menu-modal" class="overlay-screen hidden">
+      <div class="modal-card journal-card">
+        <header class="journal-header">
+          <div>
+            <h2>JOURNALIST FIELD MENU</h2>
+            <p id="journal-stats" class="journal-sub">Score: 0 · Snack Treats: 0 · Secrets Found: 0</p>
+          </div>
+          <div class="journal-header-right">
+            <a href="/" class="arcade-inline-link">← P7W Arcade</a>
+            <button id="btn-resume-game" class="btn-cartoon btn-green btn-sm">RESUME</button>
+          </div>
+        </header>
+
+        <nav class="journal-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="pets">Pet Sanctuary</button>
+          <button class="tab-btn" data-tab="skins">Grumpus Skins</button>
+          <button class="tab-btn" data-tab="bosses">Boss Tracker</button>
+          <button class="tab-btn" data-tab="levels">50 Levels</button>
+          <button class="tab-btn" data-tab="controls">Controls</button>
+        </nav>
+
+        <div id="journal-content" class="journal-content"></div>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN (LEVEL 50 FINALE) -->
+    <section id="victory-screen" class="overlay-screen hidden">
+      <div class="modal-card victory-card">
+        <div class="modal-badge gold-badge">MISSION ACCOMPLISHED!</div>
+        <h2>YOU FOUND THE LONG-LOST JOURNALIST!</h2>
+        <p class="modal-copy">
+          You conquered all 50 sky-ocean islands, captured Mama Melon, Mega Maki, Daddy Cakelegs, and Mothza Supreme, saved your journalism career, and reunited with the missing reporter!
+        </p>
+        <div id="victory-stats" class="victory-stats"></div>
+        <div class="modal-actions">
+          <button id="btn-victory-bossrush" class="btn-cartoon btn-pink">PLAY BOSS RUSH</button>
+          <button id="btn-victory-continue" class="btn-cartoon btn-green">KEEP EXPLORING</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
